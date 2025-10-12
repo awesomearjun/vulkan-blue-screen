@@ -16,13 +16,13 @@ link_directories(${Vulkan_LIBRARIES})
 
 find_package(SDL2 REQUIRED)
 
-include_directories(
-    ${Vulkan_INCLUDE_DIR},
-    ${SDL2_INCLUDE_DIRS}
-)
-
 add_executable(${PROJECT_NAME} src/main.cpp)
-target_link_libraries(${PROJECT_NAME}
-    ${SDL2_LIBRARIES},
-    ${Vulkan_LIBRARY}
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+    "$ENV{VULKAN_SDK}/include"
+    "/opt/homebrew/include/SDL2"
+)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    "/opt/homebrew/Cellar/sdl2/2.32.10/lib/libSDL2-2.0.0.dylib"
+    "$ENV{VULKAN_SDK}/lib/libvulkan.dylib"
 )
